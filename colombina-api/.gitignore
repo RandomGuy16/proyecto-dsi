@@ -39,4 +39,4 @@ out/
 # Projecto DSI: aqui añadir lo que necesiten ocultar
 secret_docs/
 *.log
-
+.env

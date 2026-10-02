@@ -1,0 +1,40 @@
+services:
+  colombina_db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: colombina_db
+    restart: unless-stopped
+    user: root
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:-Colombina123!}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" -C
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  colombina_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: colombina_api
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:sqlserver://colombina_db:1433;databaseName=colombina_db;encrypt=true;trustServerCertificate=true"
+      SPRING_DATASOURCE_USERNAME: "${SPRING_DATASOURCE_USERNAME:-sa}"
+      SPRING_DATASOURCE_PASSWORD: "${MSSQL_SA_PASSWORD:-Colombina123!}"
+    ports:
+      - "8080:8080"
+    depends_on:
+      colombina_db:
+        condition: service_healthy
+
+volumes:
+  mssql_data:
