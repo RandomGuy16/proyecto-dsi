@@ -1,0 +1,292 @@
+{
+  "colombina-api/openapi.json": {
+    "mtime": 1795380333.9983907,
+    "ast_hash": "70ad4a06d3af4a83e2c268554ffae6f6",
+    "semantic_hash": "70ad4a06d3af4a83e2c268554ffae6f6"
+  },
+  "colombina-api/package.json": {
+    "mtime": 1795380050.5275,
+    "ast_hash": "d4226e818cbaaad43a92a01d9c53ba08",
+    "semantic_hash": "d4226e818cbaaad43a92a01d9c53ba08"
+  },
+  "colombina-api/scripts/build-sql.mjs": {
+    "mtime": 1795016509.9551973,
+    "ast_hash": "bbf3a570a9720a8341037130bc12e6eb",
+    "semantic_hash": "bbf3a570a9720a8341037130bc12e6eb"
+  },
+  "colombina-api/src/app.ts": {
+    "mtime": 1795380076.2780874,
+    "ast_hash": "e7ca25a759624a2bab6225fc6419d7e8",
+    "semantic_hash": "e7ca25a759624a2bab6225fc6419d7e8"
+  },
+  "colombina-api/src/auth.ts": {
+    "mtime": 1795380076.3020904,
+    "ast_hash": "006f4b28206d2c1703b6f1c5bc1ee1b5",
+    "semantic_hash": "006f4b28206d2c1703b6f1c5bc1ee1b5"
+  },
+  "colombina-api/src/config.ts": {
+    "mtime": 1795380076.3100915,
+    "ast_hash": "5e564355363e36c2ab389d4981439140",
+    "semantic_hash": "5e564355363e36c2ab389d4981439140"
+  },
+  "colombina-api/src/core.ts": {
+    "mtime": 1795380076.3360949,
+    "ast_hash": "3b094b6cdb5a4462c5f02efdb8e9aec2",
+    "semantic_hash": "3b094b6cdb5a4462c5f02efdb8e9aec2"
+  },
+  "colombina-api/src/modules/admin.ts": {
+    "mtime": 1795380076.385101,
+    "ast_hash": "eec8e1491b948ef9b58a142ffb2d087f",
+    "semantic_hash": "eec8e1491b948ef9b58a142ffb2d087f"
+  },
+  "colombina-api/src/modules/distributors.ts": {
+    "mtime": 1795380076.4181051,
+    "ast_hash": "d6e0015d5e0c2e1df16764b7bf3644d6",
+    "semantic_hash": "d6e0015d5e0c2e1df16764b7bf3644d6"
+  },
+  "colombina-api/src/modules/navigation.ts": {
+    "mtime": 1795380076.432107,
+    "ast_hash": "51c25c8fa051e84e5ece10b6bdf25003",
+    "semantic_hash": "51c25c8fa051e84e5ece10b6bdf25003"
+  },
+  "colombina-api/src/modules/orders.ts": {
+    "mtime": 1795380076.4811132,
+    "ast_hash": "5b3a9356e6c88cc96a4c3d4d286ba860",
+    "semantic_hash": "5b3a9356e6c88cc96a4c3d4d286ba860"
+  },
+  "colombina-api/src/server.ts": {
+    "mtime": 1795380076.4911146,
+    "ast_hash": "3dd5bffeb6aaa286a4d352e1247b8168",
+    "semantic_hash": "3dd5bffeb6aaa286a4d352e1247b8168"
+  },
+  "colombina-api/test/api.test.ts": {
+    "mtime": 1795380076.5311196,
+    "ast_hash": "9ab0c08a6c16d8590cb62a6f62bf78a4",
+    "semantic_hash": "9ab0c08a6c16d8590cb62a6f62bf78a4"
+  },
+  "colombina-api/test/database.test.ts": {
+    "mtime": 1795380355.347816,
+    "ast_hash": "7d979ee9f9b80ad31f10b6233a3608a6",
+    "semantic_hash": "7d979ee9f9b80ad31f10b6233a3608a6"
+  },
+  "colombina-api/tsconfig.json": {
+    "mtime": 1795015704.210804,
+    "ast_hash": "d2de658d3f9b82c48b52ae5f3caef0f3",
+    "semantic_hash": "d2de658d3f9b82c48b52ae5f3caef0f3"
+  },
+  "colombina-app/app/api/gateway/[...path]/route.ts": {
+    "mtime": 1795380333.993392,
+    "ast_hash": "7b0844deb9b2da12d5e29eefae7d8bdc",
+    "semantic_hash": "7b0844deb9b2da12d5e29eefae7d8bdc"
+  },
+  "colombina-app/app/layout.tsx": {
+    "mtime": 1795380075.7240171,
+    "ast_hash": "8c58a1f69180f97e5ad90b7018420e6a",
+    "semantic_hash": "8c58a1f69180f97e5ad90b7018420e6a"
+  },
+  "colombina-app/app/login/page.tsx": {
+    "mtime": 1795380075.7670226,
+    "ast_hash": "390d910b8f733282ca36e9a7814c7ad1",
+    "semantic_hash": "390d910b8f733282ca36e9a7814c7ad1"
+  },
+  "colombina-app/app/page.tsx": {
+    "mtime": 1795380075.7730234,
+    "ast_hash": "629c90ff9613f69f003429f0f674ec26",
+    "semantic_hash": "629c90ff9613f69f003429f0f674ec26"
+  },
+  "colombina-app/app/portal/[[...section]]/page.tsx": {
+    "mtime": 1795380075.7880251,
+    "ast_hash": "68a61bbb8aa6fc84bc6f8aaa6df8655c",
+    "semantic_hash": "68a61bbb8aa6fc84bc6f8aaa6df8655c"
+  },
+  "colombina-app/app/renovar/page.tsx": {
+    "mtime": 1795380075.8050272,
+    "ast_hash": "4197a2eca19ba9bf19c64910e0a63271",
+    "semantic_hash": "4197a2eca19ba9bf19c64910e0a63271"
+  },
+  "colombina-app/components/icons.tsx": {
+    "mtime": 1795380075.819029,
+    "ast_hash": "1ca07458e43681e2eead2337e0531c81",
+    "semantic_hash": "1ca07458e43681e2eead2337e0531c81"
+  },
+  "colombina-app/components/portal.tsx": {
+    "mtime": 1795380075.858034,
+    "ast_hash": "384bde677f40ce599570818438c8db99",
+    "semantic_hash": "384bde677f40ce599570818438c8db99"
+  },
+  "colombina-app/components/screens/access.tsx": {
+    "mtime": 1795380075.90504,
+    "ast_hash": "64d7d904d601ab75a9c5c6084aeec251",
+    "semantic_hash": "64d7d904d601ab75a9c5c6084aeec251"
+  },
+  "colombina-app/components/screens/admin.tsx": {
+    "mtime": 1795380075.992051,
+    "ast_hash": "8db4294de1df523bfcce54016456d8c3",
+    "semantic_hash": "8db4294de1df523bfcce54016456d8c3"
+  },
+  "colombina-app/components/screens/catalog.tsx": {
+    "mtime": 1795380333.993851,
+    "ast_hash": "8a69e0722df13d0265c577f9ef5bee53",
+    "semantic_hash": "8a69e0722df13d0265c577f9ef5bee53"
+  },
+  "colombina-app/components/screens/dashboard.tsx": {
+    "mtime": 1795380076.0660603,
+    "ast_hash": "9dacbc19838b34c5be54865d97c0fa65",
+    "semantic_hash": "9dacbc19838b34c5be54865d97c0fa65"
+  },
+  "colombina-app/components/screens/distributors.tsx": {
+    "mtime": 1795380076.1240678,
+    "ast_hash": "918aa82287e6fe99dd69396f3bc41dc0",
+    "semantic_hash": "918aa82287e6fe99dd69396f3bc41dc0"
+  },
+  "colombina-app/components/screens/orders.tsx": {
+    "mtime": 1795380076.165073,
+    "ast_hash": "8179605b1ed8e5ca109fed845124d038",
+    "semantic_hash": "8179605b1ed8e5ca109fed845124d038"
+  },
+  "colombina-app/components/ui.tsx": {
+    "mtime": 1795380278.795174,
+    "ast_hash": "2d5a51798adeb63d34d6c922c4e21a70",
+    "semantic_hash": "2d5a51798adeb63d34d6c922c4e21a70"
+  },
+  "colombina-app/eslint.config.mjs": {
+    "mtime": 1790904004.5849845,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": "dfa1f5f6a7037bf39dc510f30b180002"
+  },
+  "colombina-app/lib/api.ts": {
+    "mtime": 1795380334.4952424,
+    "ast_hash": "f6217d32c0378be01006341603ce98ec",
+    "semantic_hash": "f6217d32c0378be01006341603ce98ec"
+  },
+  "colombina-app/lib/session.ts": {
+    "mtime": 1795380076.2270808,
+    "ast_hash": "f0eaf7c1e770df63a60c9056922e435b",
+    "semantic_hash": "f0eaf7c1e770df63a60c9056922e435b"
+  },
+  "colombina-app/lib/types.ts": {
+    "mtime": 1795380076.2490838,
+    "ast_hash": "58367d01e48e3ac33b8313cd9fecbc5f",
+    "semantic_hash": "58367d01e48e3ac33b8313cd9fecbc5f"
+  },
+  "colombina-app/next.config.ts": {
+    "mtime": 1795380280.208104,
+    "ast_hash": "0be99a597cedbc6ba45600ff4f502f66",
+    "semantic_hash": "0be99a597cedbc6ba45600ff4f502f66"
+  },
+  "colombina-app/package.json": {
+    "mtime": 1795380278.8530931,
+    "ast_hash": "538158294bfc235b7c92123d90f6e3a1",
+    "semantic_hash": "538158294bfc235b7c92123d90f6e3a1"
+  },
+  "colombina-app/postcss.config.mjs": {
+    "mtime": 1790904004.5851943,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": "239f3ebf717465dc636818a1a619398d"
+  },
+  "colombina-app/scripts/smoke.mjs": {
+    "mtime": 1795380354.7466428,
+    "ast_hash": "5a88f3f8597ba8ea420f19162f5b8c01",
+    "semantic_hash": "5a88f3f8597ba8ea420f19162f5b8c01"
+  },
+  "colombina-app/tsconfig.json": {
+    "mtime": 1790904004.5904818,
+    "ast_hash": "02fc19ad21338c2ab820a70136310db4",
+    "semantic_hash": "02fc19ad21338c2ab820a70136310db4"
+  },
+  "supabase/bootstrap-admin.sql": {
+    "mtime": 1795016218.3034348,
+    "ast_hash": "32c03d564acbc4c320085a020f46e516",
+    "semantic_hash": "32c03d564acbc4c320085a020f46e516"
+  },
+  "supabase/migrations/202611180001_initial.sql": {
+    "mtime": 1795380153.2521577,
+    "ast_hash": "b93770882f2c8805f434d72eeb4dbf06",
+    "semantic_hash": "b93770882f2c8805f434d72eeb4dbf06"
+  },
+  "supabase/seed.sql": {
+    "mtime": 1795016218.2984347,
+    "ast_hash": "08339c9fb398565d8bd56a10ca5b86c1",
+    "semantic_hash": "08339c9fb398565d8bd56a10ca5b86c1"
+  },
+  "supabase/setup.sql": {
+    "mtime": 1795380153.3096097,
+    "ast_hash": "6bfd163131e458c895e2f06b5286bfb8",
+    "semantic_hash": "6bfd163131e458c895e2f06b5286bfb8"
+  },
+  "colombina-api/README.md": {
+    "mtime": 1795380278.8534126,
+    "ast_hash": "1f6426e2a9c51cc0397d33b606b9f2cf",
+    "semantic_hash": "1f6426e2a9c51cc0397d33b606b9f2cf"
+  },
+  "colombina-app/AGENTS.md": {
+    "mtime": 1790904040.8854496,
+    "ast_hash": "01e8142356e15c3404e0d84c48187cd0",
+    "semantic_hash": "01e8142356e15c3404e0d84c48187cd0"
+  },
+  "colombina-app/CLAUDE.md": {
+    "mtime": 1790904040.8854496,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": "5c27369b226fcf2be8a6cfe52224e767"
+  },
+  "colombina-app/README.md": {
+    "mtime": 1795380278.8084972,
+    "ast_hash": "f0b0d88bcc9d294d20649effb1a5d14b",
+    "semantic_hash": "f0b0d88bcc9d294d20649effb1a5d14b"
+  },
+  "docs/ARQUITECTURA_SOFTWARE_COLOMBINA.md": {
+    "mtime": 1795380333.9990299,
+    "ast_hash": "3e7a629d5121501d33a235d4766e9fe6",
+    "semantic_hash": "3e7a629d5121501d33a235d4766e9fe6"
+  },
+  "docs/proyectofinal_actividades.md": {
+    "mtime": 1789945578.1803174,
+    "ast_hash": "0e4d5f3bd752baca9b07a66a4b4a1946",
+    "semantic_hash": "0e4d5f3bd752baca9b07a66a4b4a1946"
+  },
+  "docs/3er_SGPE-Documento de  Arquitectura.pdf": {
+    "mtime": 1790636743.1712878,
+    "ast_hash": "bd1387026fda2544b6e9a992f091d314",
+    "semantic_hash": "bd1387026fda2544b6e9a992f091d314"
+  },
+  "docs/INFORME_01_GRUPO_6_COLOMBINA.pdf": {
+    "mtime": 1788138271.5565088,
+    "ast_hash": "e20a1dc1c5a6988e11feb75e8aff0b64",
+    "semantic_hash": "e20a1dc1c5a6988e11feb75e8aff0b64"
+  },
+  "docs/INFORME_02_GRUPO_6_Colombina.pdf": {
+    "mtime": 1788138014.7048495,
+    "ast_hash": "8f535d0cbb579b2707542c1c19ecc362",
+    "semantic_hash": "8f535d0cbb579b2707542c1c19ecc362"
+  },
+  "docs/INFORME_03_GRUPO_6_COLOMBINA.pdf": {
+    "mtime": 1788138122.390965,
+    "ast_hash": "109a4931b66dfa02b08d0895ab1330df",
+    "semantic_hash": "109a4931b66dfa02b08d0895ab1330df"
+  },
+  "colombina-app/public/file.svg": {
+    "mtime": 1790904004.585152,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71"
+  },
+  "colombina-app/public/globe.svg": {
+    "mtime": 1790904004.5883446,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": "2aaafa6a49b6563925fe440891e32717"
+  },
+  "colombina-app/public/next.svg": {
+    "mtime": 1790904004.5881236,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": "8e061864f388b47f33a1c3780831193e"
+  },
+  "colombina-app/public/vercel.svg": {
+    "mtime": 1790904004.5880694,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": "c0af2f507b369b085b35ef4bbe3bcf1e"
+  },
+  "colombina-app/public/window.svg": {
+    "mtime": 1790904004.5881236,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": "a2760511c65806022ad20adf74370ff3"
+  }
+}

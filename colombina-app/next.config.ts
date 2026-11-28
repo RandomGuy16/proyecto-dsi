@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
-
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Use the compiler API: this environment does not capture nested tsc stdout.
+  experimental: { useTypeScriptCli: false },
 };
-
 export default nextConfig;

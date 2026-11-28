@@ -1,0 +1,207 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createApp } from "../src/app.js";
+import { can, type Principal } from "../src/core.js";
+import { validRuc } from "../src/modules/distributors.js";
+import { orderSchema } from "../src/modules/orders.js";
+import type { SupabaseClient } from "@supabase/supabase-js";
+test("RUC: formato y dígito verificador", () => {
+  assert.equal(validRuc("20515108794"), true);
+  assert.equal(validRuc("20515108795"), false);
+  assert.equal(validRuc("00000000000"), false);
+  assert.equal(validRuc("123"), false);
+});
+test("niveles no conceden funciones de otra área", () => {
+  const sales: Principal = {
+    id: "x",
+    roles: ["SALES_EXECUTIVE"],
+    level: 50,
+    scopes: ["distributors:read"],
+  };
+  assert.equal(can(sales, "credit:approve"), false);
+  assert.equal(can({ ...sales, scopes: ["*"] }, "credit:approve"), true);
+});
+test("pedidos rechazan campos monetarios del cliente, cantidades y duplicados", () => {
+  const id = "30000000-0000-4000-8000-000000000001";
+  const body = {
+    payment_method: "CASH",
+    requested_delivery_date: "2099-01-01",
+    items: [{ product_id: id, quantity: 2 }],
+  };
+  assert.equal(orderSchema.safeParse(body).success, true);
+  assert.equal(orderSchema.safeParse({ ...body, total: 1 }).success, false);
+  assert.equal(
+    orderSchema.safeParse({ ...body, items: [...body.items, ...body.items] })
+      .success,
+    false,
+  );
+  assert.equal(
+    orderSchema.safeParse({
+      ...body,
+      items: [{ product_id: id, quantity: -1 }],
+    }).success,
+    false,
+  );
+});
+test("HTTP: salud, autenticación, permisos, validación y errores uniformes", async () => {
+  let userId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+  let scopes = ["orders:create"];
+  let rpcCalls = 0;
+  let active = true;
+  const ownDistributor = "10000000-0000-4000-8000-000000000001";
+  const orders = [
+    {
+      id: "40000000-0000-4000-8000-000000000001",
+      distributor_id: ownDistributor,
+    },
+    {
+      id: "40000000-0000-4000-8000-000000000002",
+      distributor_id: "10000000-0000-4000-8000-000000000002",
+    },
+  ];
+  const db = {
+    auth: {
+      getUser: async (token: string) =>
+        token === "valid"
+          ? { data: { user: { id: userId } }, error: null }
+          : { data: { user: null }, error: { message: "bad" } },
+    },
+    from(table: string) {
+      const filters: [string, unknown][] = [];
+      const matching = () =>
+        orders.filter((order) =>
+          filters.every(
+            ([key, value]) => order[key as keyof typeof order] === value,
+          ),
+        );
+      return {
+        select() {
+          return this;
+        },
+        eq(key: string, value: unknown) {
+          filters.push([key, value]);
+          return this;
+        },
+        order() {
+          return this;
+        },
+        range() {
+          return this;
+        },
+        maybeSingle: async () => ({
+          data:
+            table === "profiles"
+              ? { id: userId, status: active ? "ACTIVE" : "INACTIVE" }
+              : table === "distributors"
+                ? { id: ownDistributor }
+                : (matching()[0] ?? null),
+          error: null,
+        }),
+        then(resolve: Function) {
+          const data =
+            table === "profile_roles"
+              ? [
+                  {
+                    role_code: "DISTRIBUTOR",
+                    roles: {
+                      level: 10,
+                      role_scopes: scopes.map((scope) => ({ scope })),
+                    },
+                  },
+                ]
+              : matching();
+          resolve({ data, error: null, count: data.length });
+        },
+      };
+    },
+    rpc: async () => {
+      rpcCalls++;
+      return { data: { id: "order", status: "CONFIRMED" }, error: null };
+    },
+  } as unknown as SupabaseClient;
+  const app = createApp(db, () => db, ["http://localhost:3000"]);
+  const server = app.listen(0, "127.0.0.1");
+  await new Promise<void>((resolve) => server.once("listening", resolve));
+  const address = server.address();
+  assert.ok(address && typeof address !== "string");
+  const base = `http://127.0.0.1:${address.port}`;
+  const request = (path: string, init?: RequestInit) =>
+    fetch(base + path, init);
+  try {
+    let res = await request("/health");
+    assert.equal(res.status, 200);
+    assert.ok(res.headers.get("x-request-id"));
+    res = await request("/api/v1/orders");
+    assert.equal(res.status, 401);
+    assert.equal((await res.json()).error.code, "UNAUTHORIZED");
+    res = await request("/api/v1/orders", {
+      headers: { Authorization: "Bearer invalid" },
+    });
+    assert.equal(res.status, 401);
+    res = await request("/api/v1/admin/users", {
+      headers: { Authorization: "Bearer valid" },
+    });
+    assert.equal(res.status, 403);
+    res = await request("/api/v1/orders", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer valid",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ total: 1 }),
+    });
+    assert.equal(res.status, 422);
+    assert.equal(rpcCalls, 0);
+    res = await request("/api/v1/orders", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer valid",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        payment_method: "CASH",
+        requested_delivery_date: "2099-01-01",
+        items: [
+          { product_id: "30000000-0000-4000-8000-000000000001", quantity: 1 },
+        ],
+      }),
+    });
+    assert.equal(res.status, 201);
+    assert.equal(rpcCalls, 1);
+    res = await request("/api/v1/orders", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer valid",
+        "Content-Type": "application/json",
+      },
+      body: "{bad",
+    });
+    assert.equal(res.status, 400);
+    assert.equal((await res.json()).error.code, "REQUEST_ERROR");
+    scopes = ["orders:read-own"];
+    res = await request(
+      "/api/v1/orders?distributor_id=10000000-0000-4000-8000-000000000002",
+      { headers: { Authorization: "Bearer valid" } },
+    );
+    assert.equal(res.status, 200);
+    assert.deepEqual((await res.json()).data, [orders[0]]);
+    res = await request("/api/v1/orders/40000000-0000-4000-8000-000000000002", {
+      headers: { Authorization: "Bearer valid" },
+    });
+    assert.equal(res.status, 404);
+    active = false;
+    res = await request("/api/v1/orders", {
+      headers: { Authorization: "Bearer valid" },
+    });
+    assert.equal(res.status, 403);
+    res = await request("/openapi.json");
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).openapi, "3.1.0");
+    res = await request("/unknown");
+    assert.equal(res.status, 404);
+  } finally {
+    await new Promise<void>((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve())),
+    );
+  }
+});
