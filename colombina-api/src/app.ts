@@ -15,6 +15,7 @@ export function createApp(
   db: SupabaseClient,
   publicClient: () => SupabaseClient,
   origins: string[],
+  passwordRecoveryRedirectUrl = `${origins[0]}/nueva-contrasena`,
 ) {
   const app = express();
   app.disable("x-powered-by");
@@ -52,7 +53,12 @@ export function createApp(
     }),
   );
   app.use(
-    ["/api/v1/auth/login", "/api/v1/auth/refresh"],
+    [
+      "/api/v1/auth/login",
+      "/api/v1/auth/refresh",
+      "/api/v1/auth/password-recovery",
+      "/api/v1/auth/password-recovery/complete",
+    ],
     rateLimit({
       windowMs: 15 * 60000,
       limit: 50,
@@ -66,7 +72,10 @@ export function createApp(
       },
     }),
   );
-  app.use("/api/v1/auth", authRoutes(db, publicClient));
+  app.use(
+    "/api/v1/auth",
+    authRoutes(db, publicClient, passwordRecoveryRedirectUrl),
+  );
   const api = express.Router();
   api.use(authenticate(db));
   api.get("/zones", async (_req, res) => {

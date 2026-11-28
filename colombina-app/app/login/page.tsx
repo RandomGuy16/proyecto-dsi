@@ -88,11 +88,14 @@ export default function Login() {
               {busy ? "Ingresando…" : "Ingresar al portal"}
             </button>
           </form>
+          <a className="login-recovery" href="/restablecer">
+            ¿Olvidaste tu contraseña?
+          </a>
           <div className="login-help">
             <Icon name="shield" size={18} />
             <p>
-              Tu acceso es personal. Si necesitas una cuenta o recuperar tu
-              contraseña, contacta al administrador.
+              Tu acceso es personal. Si necesitas una cuenta, contacta al
+              administrador.
             </p>
           </div>
         </div>

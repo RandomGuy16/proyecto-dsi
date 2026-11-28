@@ -56,6 +56,7 @@ export function authenticate(db: SupabaseClient): RequestHandler {
 export function authRoutes(
   db: SupabaseClient,
   publicClient: () => SupabaseClient,
+  passwordRecoveryRedirectUrl: string,
 ) {
   const r = Router();
   r.post("/login", async (req, res) => {
@@ -82,6 +83,52 @@ export function authRoutes(
       throw new ApiError(401, "INVALID_SESSION", "Sesión inválida");
     await loadPrincipal(db, data.user.id);
     success(res, { session: data.session });
+  });
+  r.post("/password-recovery", async (req, res) => {
+    const { email } = z
+      .object({ email: z.email() })
+      .strict()
+      .parse(req.body);
+    const { error } = await publicClient().auth.resetPasswordForEmail(email, {
+      redirectTo: passwordRecoveryRedirectUrl,
+    });
+    if (error)
+      throw new ApiError(
+        502,
+        "AUTH_ERROR",
+        "No se pudo solicitar el correo de recuperación. Intenta nuevamente.",
+      );
+    // La respuesta es igual para cualquier correo para no revelar cuentas.
+    success(res, {
+      message:
+        "Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.",
+    });
+  });
+  r.post("/password-recovery/complete", async (req, res) => {
+    const { access_token, refresh_token, password } = z
+      .object({ password: z.string().min(12).max(128) })
+      .extend({
+        access_token: z.string().min(1).max(4096),
+        refresh_token: z.string().min(1).max(4096),
+      })
+      .strict()
+      .parse(req.body);
+    const client = publicClient();
+    const session = await client.auth.setSession({ access_token, refresh_token });
+    if (session.error || !session.data.session)
+      throw new ApiError(
+        401,
+        "UNAUTHORIZED",
+        "El enlace de recuperación expiró o ya no es válido",
+      );
+    const updated = await client.auth.updateUser({ password });
+    if (updated.error)
+      throw new ApiError(
+        502,
+        "AUTH_ERROR",
+        "No se pudo actualizar la contraseña. Solicita un nuevo enlace.",
+      );
+    success(res, { message: "Contraseña actualizada correctamente." });
   });
   r.get("/me", authenticate(db), async (req, res) => {
     const { data, error } = await db

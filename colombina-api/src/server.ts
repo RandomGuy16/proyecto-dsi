@@ -6,6 +6,9 @@ const options = {
     persistSession: false,
     autoRefreshToken: false,
     detectSessionInUrl: false,
+    // La recuperación termina en una página pública del navegador, que recibe
+    // la sesión efímera en el fragmento de la URL.
+    flowType: "implicit" as const,
   },
 };
 const db = createClient(
@@ -18,6 +21,7 @@ const app = createApp(
   () =>
     createClient(config.SUPABASE_URL, config.SUPABASE_PUBLISHABLE_KEY, options),
   config.FRONTEND_URL.split(",").map((v) => v.trim()),
+  config.PASSWORD_RECOVERY_REDIRECT_URL,
 );
 export default app;
 const server = app.listen(config.PORT, () =>

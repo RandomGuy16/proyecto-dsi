@@ -65,9 +65,7 @@ async function handler(
   // Express routes are case insensitive; keep every auth response on the cookie-only path.
   if (
     path[0]?.toLowerCase() === "auth" &&
-    (path.length !== 2 ||
-      path[0] !== "auth" ||
-      path[1] !== path[1]?.toLowerCase())
+    (path[0] !== "auth" || path.some((segment) => segment !== segment.toLowerCase()))
   )
     return NextResponse.json(
       { error: { message: "Ruta inválida" } },
@@ -96,20 +94,49 @@ async function handler(
       return NextResponse.json({ data: { ok: true } });
     }
     if (
-      ["auth/login", "auth/logout"].includes(target) &&
+      [
+        "auth/login",
+        "auth/logout",
+        "auth/password-recovery",
+        "auth/password-recovery/complete",
+      ].includes(target) &&
       request.method !== "POST"
     )
       return NextResponse.json(
         { error: { message: "Método inválido" } },
         { status: 405 },
       );
-    const body = request.method === "GET" ? undefined : await request.text();
+    let body = request.method === "GET" ? undefined : await request.text();
     if (body && Buffer.byteLength(body) > 131072)
       return NextResponse.json(
         { error: { message: "La solicitud excede el tamaño permitido" } },
         { status: 413 },
       );
     let token = store.get("col_access")?.value;
+    if (target === "auth/password-recovery/complete") {
+      try {
+        const recovery = JSON.parse(body ?? "{}");
+        if (
+          typeof recovery.access_token !== "string" ||
+          !recovery.access_token ||
+          typeof recovery.refresh_token !== "string" ||
+          !recovery.refresh_token ||
+          typeof recovery.password !== "string"
+        )
+          throw new Error("invalid");
+        token = undefined;
+        body = JSON.stringify({
+          access_token: recovery.access_token,
+          refresh_token: recovery.refresh_token,
+          password: recovery.password,
+        });
+      } catch {
+        return NextResponse.json(
+          { error: { message: "Enlace de recuperación inválido" } },
+          { status: 400 },
+        );
+      }
+    }
     const send = () =>
       fetch(apiBase() + "/api/v1/" + target + request.nextUrl.search, {
         method: request.method,

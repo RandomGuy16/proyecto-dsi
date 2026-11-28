@@ -48,6 +48,8 @@ test("HTTP: salud, autenticación, permisos, validación y errores uniformes", a
   let scopes = ["orders:create"];
   let rpcCalls = 0;
   let active = true;
+  let recoveryRedirect = "";
+  let updatedPassword = "";
   const ownDistributor = "10000000-0000-4000-8000-000000000001";
   const orders = [
     {
@@ -62,9 +64,30 @@ test("HTTP: salud, autenticación, permisos, validación y errores uniformes", a
   const db = {
     auth: {
       getUser: async (token: string) =>
-        token === "valid"
+        token === "valid" || token === "recovery-token"
           ? { data: { user: { id: userId } }, error: null }
           : { data: { user: null }, error: { message: "bad" } },
+      resetPasswordForEmail: async (
+        _email: string,
+        options: { redirectTo: string },
+      ) => {
+        recoveryRedirect = options.redirectTo;
+        return { data: {}, error: null };
+      },
+      setSession: async ({
+        access_token,
+        refresh_token,
+      }: {
+        access_token: string;
+        refresh_token: string;
+      }) => ({
+        data: { session: access_token === "recovery-token" && refresh_token === "recovery-refresh" ? {} : null },
+        error: null,
+      }),
+      updateUser: async (body: { password: string }) => {
+        updatedPassword = body.password;
+        return { data: {}, error: null };
+      },
     },
     from(table: string) {
       const filters: [string, unknown][] = [];
@@ -134,6 +157,24 @@ test("HTTP: salud, autenticación, permisos, validación y errores uniformes", a
     res = await request("/api/v1/orders");
     assert.equal(res.status, 401);
     assert.equal((await res.json()).error.code, "UNAUTHORIZED");
+    res = await request("/api/v1/auth/password-recovery", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "user@example.com" }),
+    });
+    assert.equal(res.status, 200);
+    assert.equal(recoveryRedirect, "http://localhost:3000/nueva-contrasena");
+    res = await request("/api/v1/auth/password-recovery/complete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        access_token: "recovery-token",
+        refresh_token: "recovery-refresh",
+        password: "NuevaClaveSegura123!",
+      }),
+    });
+    assert.equal(res.status, 200);
+    assert.equal(updatedPassword, "NuevaClaveSegura123!");
     res = await request("/api/v1/orders", {
       headers: { Authorization: "Bearer invalid" },
     });

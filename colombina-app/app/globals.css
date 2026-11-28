@@ -1323,6 +1323,17 @@ td small {
   width: 100%;
   margin-top: 6px;
 }
+.login-recovery {
+  display: block;
+  color: var(--red);
+  font-size: 0.83rem;
+  font-weight: 650;
+  margin-top: 17px;
+  text-align: center;
+}
+.login-recovery:hover {
+  text-decoration: underline;
+}
 .login-help {
   display: flex;
   align-items: flex-start;

@@ -23,6 +23,7 @@ const menus = [
   },
 ];
 let authCalls = 0;
+let recoveryCalls = 0;
 const backend = createServer(async (req, res) => {
   const json = (status, data) => {
     res.writeHead(status, { "Content-Type": "application/json" });
@@ -42,6 +43,23 @@ const backend = createServer(async (req, res) => {
         user: profile,
       },
     });
+  }
+  if (req.url === "/api/v1/auth/password-recovery") {
+    recoveryCalls++;
+    for await (const _ of req) {
+    }
+    return json(200, { data: { message: "Correo de recuperación solicitado." } });
+  }
+  if (req.url === "/api/v1/auth/password-recovery/complete") {
+    recoveryCalls++;
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    assert.deepEqual(JSON.parse(body), {
+      access_token: "recovery-access",
+      refresh_token: "recovery-refresh",
+      password: "NuevaClaveSegura123!",
+    });
+    return json(200, { data: { message: "Contraseña actualizada correctamente." } });
   }
   if (req.headers.authorization !== "Bearer test-access")
     return json(401, { error: { message: "Sesión inválida" } });
@@ -92,6 +110,12 @@ try {
   let response = await fetch(base + "/login");
   assert.equal(response.status, 200);
   assert.match(await response.text(), /Bienvenido de nuevo/);
+  response = await fetch(base + "/restablecer");
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /Restablece tu contraseña/);
+  response = await fetch(base + "/nueva-contrasena");
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /Nueva contraseña/);
   response = await fetch(base + "/portal", { redirect: "manual" });
   assert.equal(response.status, 307);
   assert.match(response.headers.get("location"), /login/);
@@ -105,6 +129,26 @@ try {
   });
   assert.equal(response.status, 403);
   assert.equal(authCalls, 0);
+  response = await fetch(base + "/api/gateway/auth/password-recovery", {
+    method: "POST",
+    headers: { Origin: base, "Content-Type": "application/json" },
+    body: JSON.stringify({ email: "test@example.test" }),
+  });
+  assert.equal(response.status, 200);
+  response = await fetch(
+    base + "/api/gateway/auth/password-recovery/complete",
+    {
+      method: "POST",
+      headers: { Origin: base, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        access_token: "recovery-access",
+        refresh_token: "recovery-refresh",
+        password: "NuevaClaveSegura123!",
+      }),
+    },
+  );
+  assert.equal(response.status, 200);
+  assert.equal(recoveryCalls, 2);
   response = await fetch(base + "/api/gateway/auth/login", {
     method: "POST",
     headers: { Origin: base, "Content-Type": "application/json" },
@@ -178,7 +222,7 @@ try {
       .every((c) => c.includes("Expires=Thu, 01 Jan 1970")),
   );
   console.log(
-    "Prueba web aprobada: login, cookies HTTP-only, CSRF, navegación, protección de páginas, renovación y cierre de sesión.",
+    "Prueba web aprobada: login, recuperación, cookies HTTP-only, CSRF, navegación, protección de páginas, renovación y cierre de sesión.",
   );
 } finally {
   child.kill("SIGTERM");

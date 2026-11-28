@@ -7,6 +7,9 @@ export const config = z
       .enum(["development", "test", "production"])
       .default("development"),
     FRONTEND_URL: z.string().default("http://localhost:3000"),
+    PASSWORD_RECOVERY_REDIRECT_URL: z
+      .url()
+      .default("http://localhost:3000/nueva-contrasena"),
     SUPABASE_URL: z.url(),
     SUPABASE_PUBLISHABLE_KEY: z.string().min(1),
     SUPABASE_SECRET_KEY: z.string().min(1),

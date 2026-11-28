@@ -6,6 +6,7 @@ Frontend Next.js 16, React 19, TypeScript y Tailwind. Implementa el plan 1: los 
 
 1. Ejecuta **una sola vez** `../supabase/setup.sql` en un proyecto Supabase nuevo. Este archivo ya incluye las tablas de navegación y sus datos iniciales; sustituye la versión anterior que aún no habías ejecutado.
 2. Crea el primer usuario en Supabase Authentication y asigna ADMIN mediante `../supabase/bootstrap-admin.sql`, sustituyendo el correo indicado.
+3. En Supabase Authentication → URL Configuration, agrega `http://localhost:3000/nueva-contrasena` (y la URL de producción equivalente) a Redirect URLs. Configura el mismo valor en `PASSWORD_RECOVERY_REDIRECT_URL` del API.
 3. Configura `../colombina-api/.env` siguiendo su `.env.example`. Arranca Express desde `colombina-api/` con `npm ci` y `npm run dev` (puerto 4000).
 4. Copia `.env.example` a `.env.local` en este directorio. `API_URL=http://localhost:4000` es una variable de servidor; el navegador no recibe claves Supabase.
 5. Desde `colombina-app/`, ejecuta `npm ci` y `npm run dev`. Abre `http://localhost:3000`.
@@ -41,6 +42,8 @@ El gateway no sustituye la autorización: Express verifica el JWT y los scopes v
 ## Estructura
 
 - `app/login`: formulario de acceso.
+- `app/restablecer`: solicitud pública del correo de recuperación.
+- `app/nueva-contrasena`: definición de contraseña desde el enlace recibido.
 - `app/portal/[[...section]]`: páginas protegidas y comprobación de menús en servidor.
 - `app/renovar`: recuperación de sesión expirada.
 - `app/api/gateway/[...path]`: intercambio de cookies y comunicación con Express.

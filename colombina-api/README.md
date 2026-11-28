@@ -55,7 +55,7 @@ La matriz protege ADMIN y el menú Inicio; separa scopes internos y de distribui
 
 | Método | Ruta (prefijo `/api/v1`) | Acceso |
 | --- | --- | --- |
-| POST | `/auth/login`, `/auth/refresh` | Público, limitado por IP |
+| POST | `/auth/login`, `/auth/refresh`, `/auth/password-recovery`, `/auth/password-recovery/complete` | Público, limitado por IP |
 | GET | `/auth/me` | Autenticado |
 | POST | `/auth/logout` | Autenticado |
 | GET | `/zones` | Autenticado |
@@ -95,6 +95,8 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
 ```
 
 Usa `data.session.access_token` como Bearer. El login devuelve sesión Supabase (incluido `refresh_token`) y los permisos actuales. Refresh recibe `{"refresh_token":"..."}`. Logout revoca sesiones de actualización globalmente; un JWT ya emitido mantiene su validez hasta expirar. La baja/desactivación impide operar inmediatamente porque cada solicitud verifica el perfil actual.
+
+`POST /auth/password-recovery` recibe `{ "email": "..." }` y siempre devuelve un mensaje genérico. Supabase envía el correo a `PASSWORD_RECOVERY_REDIRECT_URL` (por defecto, `/nueva-contrasena`). Esa página usa la sesión efímera del enlace solo para llamar a `POST /auth/password-recovery/complete` con la nueva contraseña; Express delega la actualización a Supabase Auth, sin usar privilegios de administrador.
 
 Como administrador, crea una cuenta distribuidora. El resultado incluye `data.id`, que se utiliza como `profile_id`:
 
