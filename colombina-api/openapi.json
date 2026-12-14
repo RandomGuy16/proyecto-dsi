@@ -3,7 +3,7 @@
   "info": {
     "title": "Colombina B2B API",
     "version": "1.0.0",
-    "description": "Subsistemas 0 y 1, CUS01–CUS09. Crédito e inventario académicos. Autorización por scopes; niveles informativos."
+    "description": "Subsistemas 0–3, CUS01–CUS21. Pagos y validación tributaria simulados localmente. Autorización por scopes; niveles informativos."
   },
   "servers": [
     {
@@ -4122,6 +4122,209 @@
           },
           "422": {
             "description": "Datos inválidos"
+          }
+        }
+      },
+      "/api/v1/dispatch/orders": {
+        "get": {
+          "summary": "Pedidos pendientes de despacho",
+          "tags": ["Despacho"],
+          "responses": {
+            "200": {"description": "Pedidos formalizados disponibles"},
+            "403": {"description": "Sin permiso"}
+          }
+        }
+      },
+      "/api/v1/dispatch": {
+        "get": {
+          "summary": "Despachos y seguimiento propio",
+          "tags": ["Despacho"],
+          "responses": {
+            "200": {"description": "Listado de despachos"},
+            "403": {"description": "Sin permiso"}
+          }
+        },
+        "post": {
+          "summary": "Programar despacho",
+          "tags": ["Despacho"],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["order_id", "carrier_name", "scheduled_date"],
+                  "properties": {
+                    "order_id": {"type": "string", "format": "uuid"},
+                    "carrier_name": {"type": "string", "maxLength": 150},
+                    "scheduled_date": {"type": "string", "format": "date"}
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {"description": "Despacho creado"},
+            "403": {"description": "Sin permiso"},
+            "409": {"description": "Pedido en estado incompatible"}
+          }
+        }
+      },
+      "/api/v1/dispatch/{id}/guide": {
+        "post": {
+          "summary": "Emitir guía simulada",
+          "tags": ["Despacho"],
+          "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}],
+          "responses": {
+            "201": {"description": "Guía validada localmente; sin validez tributaria"},
+            "403": {"description": "Sin permiso"},
+            "409": {"description": "Despacho en estado incompatible"}
+          }
+        }
+      },
+      "/api/v1/dispatch/{id}/invoice": {
+        "post": {
+          "summary": "Emitir factura simulada",
+          "tags": ["Facturación"],
+          "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}],
+          "responses": {
+            "201": {"description": "Factura validada localmente; sin validez tributaria"},
+            "403": {"description": "Sin permiso"},
+            "409": {"description": "Requiere guía simulada"}
+          }
+        }
+      },
+      "/api/v1/dispatch/{id}/deliver": {
+        "post": {
+          "summary": "Confirmar entrega",
+          "tags": ["Despacho"],
+          "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}],
+          "responses": {
+            "200": {"description": "Entrega registrada"},
+            "403": {"description": "Sin permiso"},
+            "409": {"description": "Requiere guía y factura simuladas"}
+          }
+        }
+      },
+      "/api/v1/billing/invoices": {
+        "get": {
+          "summary": "Consultar facturas y estado de cuenta",
+          "tags": ["Facturación"],
+          "responses": {
+            "200": {"description": "Facturas propias o listado contable"},
+            "403": {"description": "Sin permiso"}
+          }
+        }
+      },
+      "/api/v1/collections": {
+        "get": {
+          "summary": "Consultar saldos por cobrar",
+          "tags": ["Cobranzas"],
+          "responses": {
+            "200": {"description": "Facturas con saldo pendiente"},
+            "403": {"description": "Sin permiso"}
+          }
+        }
+      },
+      "/api/v1/collections/report": {
+        "get": {
+          "summary": "Reporte de cobranza",
+          "tags": ["Cobranzas"],
+          "responses": {
+            "200": {"description": "Resumen de deuda, vencimientos, pagos y notas"},
+            "403": {"description": "Sin permiso"}
+          }
+        }
+      },
+      "/api/v1/collections/notifications": {
+        "get": {
+          "summary": "Consultar recordatorios simulados",
+          "tags": ["Cobranzas"],
+          "responses": {
+            "200": {"description": "Notificaciones internas"},
+            "403": {"description": "Sin permiso"}
+          }
+        },
+        "post": {
+          "summary": "Registrar recordatorio interno simulado",
+          "tags": ["Cobranzas"],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["distributor_id", "message"],
+                  "properties": {
+                    "distributor_id": {"type": "string", "format": "uuid"},
+                    "invoice_id": {"type": "string", "format": "uuid"},
+                    "message": {"type": "string", "maxLength": 1000}
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {"description": "Recordatorio registrado en el sistema"},
+            "403": {"description": "Sin permiso"}
+          }
+        }
+      },
+      "/api/v1/collections/invoices/{id}/payments": {
+        "post": {
+          "summary": "Registrar pago virtual ilimitado",
+          "tags": ["Cobranzas"],
+          "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["amount", "idempotency_key"],
+                  "properties": {
+                    "amount": {"type": "number", "exclusiveMinimum": 0},
+                    "idempotency_key": {"type": "string", "format": "uuid"}
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {"description": "Pago aprobado automáticamente como simulación"},
+            "403": {"description": "Sin permiso"},
+            "409": {"description": "El importe supera el saldo"}
+          }
+        }
+      },
+      "/api/v1/collections/invoices/{id}/credit-notes": {
+        "post": {
+          "summary": "Emitir nota de crédito simulada",
+          "tags": ["Cobranzas"],
+          "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["amount", "reason"],
+                  "properties": {
+                    "amount": {"type": "number", "exclusiveMinimum": 0},
+                    "reason": {"type": "string", "maxLength": 1000}
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {"description": "Nota validada localmente; sin validez tributaria"},
+            "403": {"description": "Sin permiso"},
+            "409": {"description": "El importe supera el saldo"}
           }
         }
       }

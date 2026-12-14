@@ -12,6 +12,9 @@ import { CatalogScreen } from "./screens/catalog";
 import { Orders } from "./screens/orders";
 import { Access } from "./screens/access";
 import { Users, Resources, Audit } from "./screens/admin";
+import { Dispatch } from "./screens/dispatch";
+import { Account } from "./screens/account";
+import { Collections } from "./screens/collections";
 export function Portal({
   profile,
   menus,
@@ -73,6 +76,12 @@ export function Portal({
         return <Resources resource={selected.code} />;
       case "audit":
         return <Audit />;
+      case "dispatch":
+        return <Dispatch profile={profile} />;
+      case "account":
+        return <Account />;
+      case "collections":
+        return <Collections profile={profile} />;
       default:
         return <Notice message="Esta página aún no está disponible." />;
     }

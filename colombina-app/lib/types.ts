@@ -148,9 +148,16 @@ export const statusLabels: Record<string, string> = {
   PENDING_DISPATCH: "Por despachar",
   IN_DISPATCH: "En despacho",
   DELIVERED: "Entregado",
+  IN_TRANSIT: "En tránsito",
   EXPIRED: "Vencido",
   CANCELLED: "Cancelado",
   DRAFT: "Borrador",
+  ISSUED: "Emitido",
+  PARTIAL: "Parcial",
+  PAID: "Pagado",
+  SIMULATED_ACCEPTED: "Aceptado (simulado)",
+  SIMULATED_APPROVED: "Aprobado (simulado)",
+  QUEUED_SIMULATED: "Registrado (simulado)",
 };
 export const roleLabels: Record<string, string> = {
   ADMIN: "Administrador",

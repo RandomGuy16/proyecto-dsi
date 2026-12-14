@@ -233,6 +233,12 @@ export function adminRoutes(db: SupabaseClient) {
             "zones",
             "roles",
             "menus",
+            "dispatches",
+            "shipping_guides",
+            "invoices",
+            "payments",
+            "credit_notes",
+            "collection_notifications",
           ])
           .optional(),
         entity_id: uuid.optional(),

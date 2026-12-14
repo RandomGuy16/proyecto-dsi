@@ -567,6 +567,12 @@ export function Audit() {
               "zones",
               "roles",
               "menus",
+              "dispatches",
+              "shipping_guides",
+              "invoices",
+              "payments",
+              "credit_notes",
+              "collection_notifications",
             ].map((v) => (
               <option key={v}>{v}</option>
             ))}

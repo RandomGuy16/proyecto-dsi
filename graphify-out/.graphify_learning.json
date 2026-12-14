@@ -1,0 +1,334 @@
+{
+  "generated_at": "2026-12-14T16:03:44.280027+00:00",
+  "nodes": {
+    "colombina_api_src_app": {
+      "code_fingerprint": "8f338e27fa30b9d9ffe05cd8cc0046a521de7bb1eecde788ff6d2a2c206cdac9",
+      "label": "app.ts",
+      "last": "2026-12-14T15:58:49.859068+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:58:49.859068+00:00",
+          "outcome": "useful",
+          "q": "Cuales funciones puede hacer actualmente el proyecto y que subsistemas o casos de uso implementa"
+        },
+        {
+          "date": "2026-12-14T15:14:16.198110+00:00",
+          "outcome": "useful",
+          "q": "Revisa secciones y diagramas faltantes del documento preliminar de arquitectura y planifica investigacion de codebase"
+        },
+        {
+          "date": "2026-12-14T14:27:08.340122+00:00",
+          "outcome": "useful",
+          "q": "Verifica si el backend o frontend contiene patrones de diseño, incluidos patrones distintos de las fuentes 091-131"
+        }
+      ],
+      "score": 2.997579129,
+      "source_file": "colombina-api/src/app.ts",
+      "status": "preferred",
+      "uses": 3
+    },
+    "colombina_api_src_auth": {
+      "code_fingerprint": "f0b0e96dac36ed63ae8fb34088b1950518b89b66d915aacdfb7330f74853aa33",
+      "label": "auth.ts",
+      "last": "2026-12-14T15:58:49.859068+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:58:49.859068+00:00",
+          "outcome": "useful",
+          "q": "Cuales funciones puede hacer actualmente el proyecto y que subsistemas o casos de uso implementa"
+        },
+        {
+          "date": "2026-12-14T15:14:16.198110+00:00",
+          "outcome": "useful",
+          "q": "Revisa secciones y diagramas faltantes del documento preliminar de arquitectura y planifica investigacion de codebase"
+        },
+        {
+          "date": "2026-12-14T14:27:08.340122+00:00",
+          "outcome": "useful",
+          "q": "Verifica si el backend o frontend contiene patrones de diseño, incluidos patrones distintos de las fuentes 091-131"
+        }
+      ],
+      "score": 2.997579129,
+      "source_file": "colombina-api/src/auth.ts",
+      "status": "preferred",
+      "uses": 3
+    },
+    "colombina_api_src_core": {
+      "code_fingerprint": "489fa7998a68f3939624eef8a1e6075d4cc9fa87fc945512bc631bee325858f9",
+      "label": "core.ts",
+      "last": "2026-12-14T14:27:08.340122+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T14:27:08.340122+00:00",
+          "outcome": "useful",
+          "q": "Verifica si el backend o frontend contiene patrones de diseño, incluidos patrones distintos de las fuentes 091-131"
+        }
+      ],
+      "score": 0.998451262,
+      "source_file": "colombina-api/src/core.ts",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_api_src_modules_admin": {
+      "code_fingerprint": "cdc5a4bf9049be1e2b2054a8ee2e54f84733a5b38affbef22882318ca6707347",
+      "label": "admin.ts",
+      "last": "2026-12-14T15:58:49.859068+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:58:49.859068+00:00",
+          "outcome": "useful",
+          "q": "Cuales funciones puede hacer actualmente el proyecto y que subsistemas o casos de uso implementa"
+        }
+      ],
+      "score": 0.99992127,
+      "source_file": "colombina-api/src/modules/admin.ts",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_api_src_modules_distributors": {
+      "code_fingerprint": "7dc803f17f0bbba415e65432e9d154f33f7d33de945ea15a454b5bdef32f71c5",
+      "label": "distributors.ts",
+      "last": "2026-12-14T15:58:49.859068+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:58:49.859068+00:00",
+          "outcome": "useful",
+          "q": "Cuales funciones puede hacer actualmente el proyecto y que subsistemas o casos de uso implementa"
+        }
+      ],
+      "score": 0.99992127,
+      "source_file": "colombina-api/src/modules/distributors.ts",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_api_src_modules_orders": {
+      "code_fingerprint": "5bbd19138e4aab519c8524f10e50a1e0191ee4400114ff1028a219a68cf1785f",
+      "label": "orders.ts",
+      "last": "2026-12-14T15:58:49.859068+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:58:49.859068+00:00",
+          "outcome": "useful",
+          "q": "Cuales funciones puede hacer actualmente el proyecto y que subsistemas o casos de uso implementa"
+        },
+        {
+          "date": "2026-12-14T15:14:16.198110+00:00",
+          "outcome": "useful",
+          "q": "Revisa secciones y diagramas faltantes del documento preliminar de arquitectura y planifica investigacion de codebase"
+        },
+        {
+          "date": "2026-12-14T14:27:08.340122+00:00",
+          "outcome": "useful",
+          "q": "Verifica si el backend o frontend contiene patrones de diseño, incluidos patrones distintos de las fuentes 091-131"
+        }
+      ],
+      "score": 2.997579129,
+      "source_file": "colombina-api/src/modules/orders.ts",
+      "status": "preferred",
+      "uses": 3
+    },
+    "colombina_api_src_server_server": {
+      "code_fingerprint": "de222356885d1d49b6e6971b7d712094f4670ea4cb211386a33899e399ef02ac",
+      "label": "server",
+      "last": "2026-12-14T15:14:16.198110+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:14:16.198110+00:00",
+          "outcome": "useful",
+          "q": "Revisa secciones y diagramas faltantes del documento preliminar de arquitectura y planifica investigacion de codebase"
+        }
+      ],
+      "score": 0.999206597,
+      "source_file": "colombina-api/src/server.ts",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_app_app_api_gateway_path_route": {
+      "code_fingerprint": "1a04a5e2716bae07b78ade486f34bd6b9ef03b80d599d61ad7e5f4f3b505797c",
+      "label": "route.ts",
+      "last": "2026-12-14T15:14:16.198110+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:14:16.198110+00:00",
+          "outcome": "useful",
+          "q": "Revisa secciones y diagramas faltantes del documento preliminar de arquitectura y planifica investigacion de codebase"
+        },
+        {
+          "date": "2026-12-14T14:27:08.340122+00:00",
+          "outcome": "useful",
+          "q": "Verifica si el backend o frontend contiene patrones de diseño, incluidos patrones distintos de las fuentes 091-131"
+        }
+      ],
+      "score": 1.997657859,
+      "source_file": "colombina-app/app/api/gateway/[...path]/route.ts",
+      "status": "preferred",
+      "uses": 2
+    },
+    "colombina_app_components_screens_access": {
+      "code_fingerprint": "778324855fff431acde15ee7675402a92bf109fcc8bcdada13d509c9162b545e",
+      "label": "access.tsx",
+      "last": "2026-12-14T15:58:49.859068+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:58:49.859068+00:00",
+          "outcome": "useful",
+          "q": "Cuales funciones puede hacer actualmente el proyecto y que subsistemas o casos de uso implementa"
+        }
+      ],
+      "score": 0.99992127,
+      "source_file": "colombina-app/components/screens/access.tsx",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_app_components_screens_admin": {
+      "code_fingerprint": "a72465962a5b4940587b90f826b8c6f3d6fa6349b141b90c0df9698ac2af021a",
+      "label": "admin.tsx",
+      "last": "2026-12-14T15:58:49.859068+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:58:49.859068+00:00",
+          "outcome": "useful",
+          "q": "Cuales funciones puede hacer actualmente el proyecto y que subsistemas o casos de uso implementa"
+        }
+      ],
+      "score": 0.99992127,
+      "source_file": "colombina-app/components/screens/admin.tsx",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_app_components_screens_catalog": {
+      "code_fingerprint": "720ff50dfe17491751a7e4538b46df71251cddc5a66d69522d044e74934edc29",
+      "label": "catalog.tsx",
+      "last": "2026-12-14T15:58:49.859068+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:58:49.859068+00:00",
+          "outcome": "useful",
+          "q": "Cuales funciones puede hacer actualmente el proyecto y que subsistemas o casos de uso implementa"
+        }
+      ],
+      "score": 0.99992127,
+      "source_file": "colombina-app/components/screens/catalog.tsx",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_app_components_screens_distributors": {
+      "code_fingerprint": "74dca08b5813845a05549ab573729500d4d738ab19003b1b5f77d8e8429c5ae3",
+      "label": "distributors.tsx",
+      "last": "2026-12-14T15:58:49.859068+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:58:49.859068+00:00",
+          "outcome": "useful",
+          "q": "Cuales funciones puede hacer actualmente el proyecto y que subsistemas o casos de uso implementa"
+        }
+      ],
+      "score": 0.99992127,
+      "source_file": "colombina-app/components/screens/distributors.tsx",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_app_components_screens_orders": {
+      "code_fingerprint": "5814ab64b10d81826a50292fee2691e1f3117a7e10b73b078e4485f477607bc8",
+      "label": "orders.tsx",
+      "last": "2026-12-14T15:58:49.859068+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:58:49.859068+00:00",
+          "outcome": "useful",
+          "q": "Cuales funciones puede hacer actualmente el proyecto y que subsistemas o casos de uso implementa"
+        }
+      ],
+      "score": 0.99992127,
+      "source_file": "colombina-app/components/screens/orders.tsx",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_app_lib_api": {
+      "code_fingerprint": "68b5fbe1ba4834a525b3ad351e1dfdaff0098b6c4868006c5597c333a9af84e5",
+      "label": "api.ts",
+      "last": "2026-12-14T15:14:16.198110+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:14:16.198110+00:00",
+          "outcome": "useful",
+          "q": "Revisa secciones y diagramas faltantes del documento preliminar de arquitectura y planifica investigacion de codebase"
+        },
+        {
+          "date": "2026-12-14T14:27:08.340122+00:00",
+          "outcome": "useful",
+          "q": "Verifica si el backend o frontend contiene patrones de diseño, incluidos patrones distintos de las fuentes 091-131"
+        }
+      ],
+      "score": 1.997657859,
+      "source_file": "colombina-app/lib/api.ts",
+      "status": "preferred",
+      "uses": 2
+    },
+    "colombina_app_lib_api_useapi": {
+      "code_fingerprint": "68b5fbe1ba4834a525b3ad351e1dfdaff0098b6c4868006c5597c333a9af84e5",
+      "label": "useApi()",
+      "last": "2026-12-14T14:27:08.340122+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T14:27:08.340122+00:00",
+          "outcome": "useful",
+          "q": "Verifica si el backend o frontend contiene patrones de diseño, incluidos patrones distintos de las fuentes 091-131"
+        }
+      ],
+      "score": 0.998451262,
+      "source_file": "colombina-app/lib/api.ts",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_app_lib_types_role": {
+      "code_fingerprint": "72f4536a3912c08448285afa8aa9bf26fa6629db10d2cf5ae92767ce669946ae",
+      "label": "Role",
+      "last": "2026-12-14T15:14:16.198110+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:14:16.198110+00:00",
+          "outcome": "useful",
+          "q": "Revisa secciones y diagramas faltantes del documento preliminar de arquitectura y planifica investigacion de codebase"
+        }
+      ],
+      "score": 0.999206597,
+      "source_file": "colombina-app/lib/types.ts",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_app_lib_types_user": {
+      "code_fingerprint": "72f4536a3912c08448285afa8aa9bf26fa6629db10d2cf5ae92767ce669946ae",
+      "label": "User",
+      "last": "2026-12-14T15:14:16.198110+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:14:16.198110+00:00",
+          "outcome": "useful",
+          "q": "Revisa secciones y diagramas faltantes del documento preliminar de arquitectura y planifica investigacion de codebase"
+        }
+      ],
+      "score": 0.999206597,
+      "source_file": "colombina-app/lib/types.ts",
+      "status": "tentative",
+      "uses": 1
+    },
+    "colombina_app_scripts_smoke_backend": {
+      "code_fingerprint": "3613fc7b428441958ce555bf250f9895f0d0189bd66ed27e16de1e030aeabaea",
+      "label": "backend",
+      "last": "2026-12-14T15:14:16.198110+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-14T15:14:16.198110+00:00",
+          "outcome": "useful",
+          "q": "Revisa secciones y diagramas faltantes del documento preliminar de arquitectura y planifica investigacion de codebase"
+        }
+      ],
+      "score": 0.999206597,
+      "source_file": "colombina-app/scripts/smoke.mjs",
+      "status": "tentative",
+      "uses": 1
+    }
+  },
+  "version": 1
+}

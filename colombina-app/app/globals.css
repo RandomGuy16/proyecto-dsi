@@ -624,6 +624,16 @@ td small {
   display: flex;
   gap: 14px;
 }
+.table-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.table-actions .text-button {
+  white-space: normal;
+  text-align: left;
+}
 .badge {
   display: inline-flex;
   align-items: center;
@@ -637,7 +647,10 @@ td small {
 }
 .badge-active,
 .badge-confirmed,
-.badge-delivered {
+.badge-delivered,
+.badge-paid,
+.badge-simulated_accepted,
+.badge-simulated_approved {
   background: #eaf7f0;
   color: #29845b;
 }
@@ -652,7 +665,11 @@ td small {
   color: #a67c25;
 }
 .badge-pending_dispatch,
-.badge-in_dispatch {
+.badge-in_dispatch,
+.badge-in_transit,
+.badge-issued,
+.badge-partial,
+.badge-queued_simulated {
   background: #edf1ff;
   color: #5666b1;
 }

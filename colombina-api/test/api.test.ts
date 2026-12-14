@@ -4,6 +4,7 @@ import { createApp } from "../src/app.js";
 import { can, type Principal } from "../src/core.js";
 import { validRuc } from "../src/modules/distributors.js";
 import { orderSchema } from "../src/modules/orders.js";
+import { localFulfillmentSimulators } from "../src/simulators.js";
 import type { SupabaseClient } from "@supabase/supabase-js";
 test("RUC: formato y dígito verificador", () => {
   assert.equal(validRuc("20515108794"), true);
@@ -20,6 +21,17 @@ test("niveles no conceden funciones de otra área", () => {
   };
   assert.equal(can(sales, "credit:approve"), false);
   assert.equal(can({ ...sales, scopes: ["*"] }, "credit:approve"), true);
+});
+test("simuladores tributario y de pago son locales e inmediatos", () => {
+  const guide = localFulfillmentSimulators.validateTaxDocument("GUIA");
+  const invoice = localFulfillmentSimulators.validateTaxDocument("FACT");
+  const payment = localFulfillmentSimulators.approveVirtualPayment({
+    invoice_id: "40000000-0000-4000-8000-000000000001",
+    amount: 999999,
+  });
+  assert.match(guide.validation_code, /^SIM-SUNAT-GUIA-/);
+  assert.match(invoice.validation_code, /^SIM-SUNAT-FACT-/);
+  assert.match(payment.payment_reference, /^SIM-PAGO-/);
 });
 test("pedidos rechazan campos monetarios del cliente, cantidades y duplicados", () => {
   const id = "30000000-0000-4000-8000-000000000001";
@@ -47,6 +59,7 @@ test("HTTP: salud, autenticación, permisos, validación y errores uniformes", a
   let userId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
   let scopes = ["orders:create"];
   let rpcCalls = 0;
+  let lastRpc = "";
   let active = true;
   let recoveryRedirect = "";
   let updatedPassword = "";
@@ -137,8 +150,9 @@ test("HTTP: salud, autenticación, permisos, validación y errores uniformes", a
         },
       };
     },
-    rpc: async () => {
+    rpc: async (name: string) => {
       rpcCalls++;
+      lastRpc = name;
       return { data: { id: "order", status: "CONFIRMED" }, error: null };
     },
   } as unknown as SupabaseClient;
@@ -209,6 +223,58 @@ test("HTTP: salud, autenticación, permisos, validación y errores uniformes", a
     });
     assert.equal(res.status, 201);
     assert.equal(rpcCalls, 1);
+    scopes = ["dispatch:create"];
+    res = await request("/api/v1/dispatch", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer valid",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        order_id: "bad",
+        carrier_name: "Transportista",
+        scheduled_date: "2099-01-03",
+      }),
+    });
+    assert.equal(res.status, 422);
+    assert.equal(rpcCalls, 1);
+    res = await request("/api/v1/dispatch", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer valid",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        order_id: "40000000-0000-4000-8000-000000000001",
+        carrier_name: "Transportista",
+        scheduled_date: "2099-01-03",
+      }),
+    });
+    assert.equal(res.status, 201);
+    assert.equal(lastRpc, "create_dispatch");
+    scopes = ["account:read-own"];
+    res = await request("/api/v1/billing/invoices", {
+      headers: { Authorization: "Bearer valid" },
+    });
+    assert.equal(res.status, 200);
+    assert.equal(lastRpc, "list_invoices");
+    scopes = ["payments:register"];
+    res = await request(
+      "/api/v1/collections/invoices/40000000-0000-4000-8000-000000000001/payments",
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer valid",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          amount: -1,
+          idempotency_key: "11111111-1111-4111-8111-111111111111",
+        }),
+      },
+    );
+    assert.equal(res.status, 422);
+    assert.equal(lastRpc, "list_invoices");
     res = await request("/api/v1/orders", {
       method: "POST",
       headers: {

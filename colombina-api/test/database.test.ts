@@ -29,6 +29,19 @@ test("PostgreSQL: migración, reglas de negocio, atomicidad y RLS", async (t) =>
     await db.exec(
       migration.replace("create extension if not exists pgcrypto;", ""),
     );
+    const fulfillmentMigration = await readFile(
+      new URL(
+        "../../supabase/migrations/202612140001_fulfillment_collections.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    const executableFulfillmentMigration = fulfillmentMigration.replace(
+      "create extension if not exists pgcrypto;",
+      "",
+    );
+    await db.exec(executableFulfillmentMigration);
+    await db.exec(executableFulfillmentMigration);
     const seed = await readFile(
       new URL("../../supabase/seed.sql", import.meta.url),
       "utf8",
@@ -239,6 +252,150 @@ test("PostgreSQL: migración, reglas de negocio, atomicidad y RLS", async (t) =>
       },
     );
     await t.test(
+      "despacho, documentos simulados, cobranza y pago virtual conservan el saldo",
+      async () => {
+        const dispatch = await call("create_dispatch", [
+          ids.assistant,
+          approved.id,
+          "Distribución Colombina",
+          "2099-01-03",
+        ]);
+        assert.equal(dispatch.status, "IN_TRANSIT");
+        await assert.rejects(
+          call("create_dispatch", [
+            ids.customer,
+            approved.id,
+            "Transportista",
+            "2099-01-03",
+          ]),
+          /no autorizada/,
+        );
+        const guide = await call("issue_shipping_guide", [
+          ids.assistant,
+          dispatch.id,
+          "SIM-SUNAT-GUIA-TEST",
+        ]);
+        assert.equal(guide.is_simulated, true);
+        assert.equal(guide.validation_status, "SIMULATED_ACCEPTED");
+        assert.match(guide.validation_code, /^SIM-SUNAT-GUIA-/);
+        const invoice = await call("issue_invoice", [
+          ids.account,
+          dispatch.id,
+          "SIM-SUNAT-FACT-TEST",
+        ]);
+        assert.equal(invoice.is_simulated, true);
+        assert.equal(invoice.validation_status, "SIMULATED_ACCEPTED");
+        assert.equal(Number(invoice.amount), 90);
+        const key = "11111111-1111-4111-8111-111111111111";
+        const payment = await call("register_virtual_payment", [
+          ids.account,
+          invoice.id,
+          50,
+          key,
+          "SIM-PAGO-TEST",
+        ]);
+        assert.equal(payment.status, "SIMULATED_APPROVED");
+        assert.equal(Number(payment.balance_due), 40);
+        assert.deepEqual(
+          await call("register_virtual_payment", [
+            ids.account,
+            invoice.id,
+            50,
+            key,
+            "SIM-PAGO-TEST",
+          ]),
+          payment,
+        );
+        await assert.rejects(
+          call("register_virtual_payment", [
+            ids.account,
+            invoice.id,
+            41,
+            "22222222-2222-4222-8222-222222222222",
+            "SIM-PAGO-OVERPAY",
+          ]),
+          /supera el saldo pendiente/,
+        );
+        const note = await call("issue_credit_note", [
+          ids.account,
+          invoice.id,
+          10,
+          "Ajuste comercial",
+          "SIM-SUNAT-NC-TEST",
+        ]);
+        assert.equal(note.is_simulated, true);
+        assert.equal(note.validation_status, "SIMULATED_ACCEPTED");
+        assert.equal(Number(note.balance_due), 30);
+        await assert.rejects(
+          call("issue_credit_note", [
+            ids.account,
+            invoice.id,
+            31,
+            "Excede el saldo",
+            "SIM-SUNAT-NC-OVERPAY",
+          ]),
+          /supera el saldo pendiente/,
+        );
+        const delivered = await call("confirm_delivery", [
+          ids.assistant,
+          dispatch.id,
+        ]);
+        assert.equal(delivered.order_status, "DELIVERED");
+        await db.query("update invoices set due_date=current_date-1 where id=$1", [
+          invoice.id,
+        ]);
+        const ownInvoices = await call("list_invoices", [
+          ids.customer,
+          false,
+        ]);
+        assert.equal(Number(ownInvoices[0].balance_due), 30);
+        assert.equal(ownInvoices[0].is_simulated, true);
+        const ownDispatches = await call("list_dispatches", [ids.customer]);
+        assert.equal(ownDispatches.length, 1);
+        assert.equal(ownDispatches[0].guide.guide_number, guide.guide_number);
+        assert.equal(ownDispatches[0].invoice.invoice_number, invoice.invoice_number);
+        const collectionRows = await call("list_invoices", [
+          ids.account,
+          true,
+        ]);
+        assert.equal(collectionRows.length, 1);
+        const report = await call("collection_report", [ids.account]);
+        assert.equal(Number(report.outstanding_amount), 30);
+        assert.equal(Number(report.overdue_amount), 30);
+        const notification = await call("create_collection_notification", [
+          ids.account,
+          distributor.id,
+          invoice.id,
+          "Recordatorio simulado de pago",
+        ]);
+        assert.equal(notification.status, "QUEUED_SIMULATED");
+        const notifications = await call("list_collection_notifications", [
+          ids.account,
+        ]);
+        assert.equal(notifications.length, 1);
+        const followup = await call("create_order", [
+          ids.customer,
+          orderData("CREDIT", 4),
+        ]);
+        const credit = await call("credit_context", [
+          ids.account,
+          followup.id,
+        ]);
+        assert.equal(Number(credit.invoiced_debt), 30);
+        assert.equal(Number(credit.overdue_invoiced_debt), 30);
+        await assert.rejects(
+          call("evaluate_credit", [ids.account, followup.id, true, null]),
+          /crédito insuficiente/,
+        );
+        await call("evaluate_credit", [
+          ids.account,
+          followup.id,
+          false,
+          "Crédito insuficiente",
+        ]);
+      },
+    );
+    await t.test(
       "acuerdos conservan historial y pedidos conservan precio anterior",
       async () => {
         await call("save_distributor", [
@@ -303,6 +460,8 @@ test("PostgreSQL: migración, reglas de negocio, atomicidad y RLS", async (t) =>
             [approved.id],
           );
           assert.equal(items.rows.length, 0);
+          assert.equal((await db.query("select * from invoices")).rows.length, 0);
+          assert.equal((await db.query("select * from dispatches")).rows.length, 0);
           await assert.rejects(
             db.query("update profiles set status=$1 where id=$2", [
               "ACTIVE",
@@ -318,6 +477,17 @@ test("PostgreSQL: migración, reglas de negocio, atomicidad y RLS", async (t) =>
             (await db.query("select * from products")).rows.length,
             0,
           );
+        } finally {
+          await db.exec("reset role;reset request.jwt.claim.sub");
+        }
+        await db.exec(
+          `set role authenticated;set request.jwt.claim.sub='${ids.customer}'`,
+        );
+        try {
+          assert.equal((await db.query("select * from invoices")).rows.length, 1);
+          assert.equal((await db.query("select * from dispatches")).rows.length, 1);
+          assert.equal((await db.query("select * from payments")).rows.length, 1);
+          assert.equal((await db.query("select * from credit_notes")).rows.length, 1);
         } finally {
           await db.exec("reset role;reset request.jwt.claim.sub");
         }
@@ -356,6 +526,17 @@ test("PostgreSQL: migración, reglas de negocio, atomicidad y RLS", async (t) =>
         const navigation = await call("get_navigation", [ids.sales]);
         assert.ok(navigation.some((m: any) => m.code === "distributors"));
         assert.ok(!navigation.some((m: any) => m.code === "credit"));
+        const distributorNavigation = await call("get_navigation", [
+          ids.customer,
+        ]);
+        assert.ok(distributorNavigation.some((m: any) => m.code === "account"));
+        assert.ok(
+          distributorNavigation.some((m: any) => m.code === "dispatch"),
+        );
+        const accountingNavigation = await call("get_navigation", [
+          ids.account,
+        ]);
+        assert.ok(accountingNavigation.some((m: any) => m.code === "dispatch"));
         const home = (
           await db.query<{ id: string }>(
             "select id from menus where code='home'",

@@ -11,11 +11,21 @@ import { distributorRoutes } from "./modules/distributors.js";
 import { catalogRoutes, creditRoutes, orderRoutes } from "./modules/orders.js";
 import { navigationRoutes, accessRoutes } from "./modules/navigation.js";
 import { adminRoutes } from "./modules/admin.js";
+import {
+  billingRoutes,
+  collectionsRoutes,
+  dispatchRoutes,
+} from "./modules/fulfillment.js";
+import {
+  localFulfillmentSimulators,
+  type FulfillmentSimulators,
+} from "./simulators.js";
 export function createApp(
   db: SupabaseClient,
   publicClient: () => SupabaseClient,
   origins: string[],
   passwordRecoveryRedirectUrl = `${origins[0]}/nueva-contrasena`,
+  simulators: FulfillmentSimulators = localFulfillmentSimulators,
 ) {
   const app = express();
   app.disable("x-powered-by");
@@ -87,6 +97,9 @@ export function createApp(
   api.use("/catalog", catalogRoutes(db));
   api.use("/orders", orderRoutes(db));
   api.use("/credit", creditRoutes(db));
+  api.use("/dispatch", dispatchRoutes(db, simulators));
+  api.use("/billing", billingRoutes(db));
+  api.use("/collections", collectionsRoutes(db, simulators));
   api.use("/navigation", navigationRoutes(db));
   api.use("/admin", accessRoutes(db));
   api.use("/admin", adminRoutes(db));
