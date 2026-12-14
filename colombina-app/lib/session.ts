@@ -2,7 +2,11 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { Menu, Profile } from "./types";
 export const apiBase = () =>
-  (process.env.API_URL ?? "http://localhost:4000").replace(/\/$/, "");
+  (
+    process.env.COLOMBINA_API_URL ??
+    process.env.API_URL ??
+    "http://localhost:4000"
+  ).replace(/\/$/, "");
 export async function portalSession(next = "/portal") {
   const store = await cookies();
   const token = store.get("col_access")?.value;

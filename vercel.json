@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "colombina-api": {
+      "root": "colombina-api",
+      "framework": "express"
+    },
+    "colombina-app": {
+      "root": "colombina-app",
+      "framework": "nextjs",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "colombina-api",
+          "format": "url",
+          "env": "COLOMBINA_API_URL"
+        }
+      ]
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "colombina-app"
+      }
+    }
+  ]
+}

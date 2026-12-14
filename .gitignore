@@ -9,3 +9,4 @@ coverage/
 
 # project particular
 graphify-out/cache
+.idea/

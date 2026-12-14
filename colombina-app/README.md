@@ -13,7 +13,13 @@ Frontend Next.js 16, React 19, TypeScript y Tailwind. Implementa el plan 1: los 
 
 El administrador puede crear las demás cuentas en **Usuarios**. Después, Ventas registra al distribuidor eligiendo una cuenta disponible y su acuerdo inicial. El usuario distribuidor ya podrá consultar su catálogo y registrar pedidos. No se crean usuarios ni contraseñas de demostración automáticamente.
 
-Para producción: `npm run build` y `npm start`. El sitio necesita servidor Next.js; no es una exportación estática. Configura `API_URL` hacia Express y HTTPS para las cookies Secure de producción. El proyecto usa Webpack y el comprobador TypeScript por API para compatibilidad con este entorno; las verificaciones de tipos permanecen habilitadas.
+Para producción: `npm run build` y `npm start`. El sitio necesita servidor Next.js; no es una exportación estática. Configura `API_URL` hacia Express si se despliega fuera de Vercel y HTTPS para las cookies Secure de producción. El proyecto usa Webpack y el comprobador TypeScript por API para compatibilidad con este entorno; las verificaciones de tipos permanecen habilitadas.
+
+## Despliegue conjunto en Vercel
+
+El `vercel.json` raíz define dos servicios: `colombina-app` es la única entrada pública y recibe `/(.*)`; `colombina-api` queda interno. El binding de `colombina-app` inyecta `COLOMBINA_API_URL` en sus funciones para que el gateway y las páginas de servidor llamen a Express. No definas esa variable manualmente en Vercel ni la expongas como `NEXT_PUBLIC_*`.
+
+En las variables de entorno del proyecto configura solo las que consume Express: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `FRONTEND_URL` y `PASSWORD_RECOVERY_REDIRECT_URL`. Para producción, las dos últimas deben apuntar al dominio público del frontend; añade asimismo `<dominio>/nueva-contrasena` a los Redirect URLs de Supabase. Usa `vercel dev` (CLI 47.0.5 o posterior) para iniciar ambos servicios localmente.
 
 ## Accesos administrados en base de datos
 
