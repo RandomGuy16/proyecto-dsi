@@ -3,7 +3,9 @@
   "services": {
     "colombina-api": {
       "root": "colombina-api",
-      "framework": "express"
+      "framework": "express",
+      "entrypoint": "src/server.ts",
+      "buildCommand": "npm run typecheck"
     },
     "colombina-app": {
       "root": "colombina-app",
