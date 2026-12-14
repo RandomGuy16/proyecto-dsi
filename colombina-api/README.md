@@ -8,6 +8,7 @@ Requiere Node.js 22 o superior y un proyecto Supabase nuevo.
 
 1. En Supabase **SQL Editor**, ejecuta [`../supabase/setup.sql`](../supabase/setup.sql). Incluye esquema, roles, funciones, permisos, RLS y catálogo de ejemplo. Ejecutarlo una sola vez. Como alternativa, aplica la migración y después `seed.sql`; no ejecutes ambas opciones sobre el mismo proyecto.
 2. En **Authentication → Users**, crea el primer administrador. Reemplaza `REEMPLAZAR_CORREO_ADMIN` en [`../supabase/bootstrap-admin.sql`](../supabase/bootstrap-admin.sql) por ese correo y ejecuta el bloque.
+3. Para cargar datos demostrativos, crea además una cuenta distinta para distribuidor, reemplaza ambos correos en [`../supabase/demo-data.sql`](../supabase/demo-data.sql) y ejecútalo. No crea contraseñas ni usuarios de Auth.
 3. En **Authentication → Providers → Email**, desactiva el registro público si el portal se usará solo por invitación. Los nuevos usuarios del negocio los crea el administrador mediante la API; el SQL no inserta contraseñas en `auth.users`.
 4. Copia `.env.example` a `.env` en `colombina-api/` y completa URL, clave publicable y clave secreta. Se aceptan las claves equivalentes legacy `anon` y `service_role`. La clave secreta se mantiene exclusivamente en el backend.
 5. Desde `colombina-api/`:

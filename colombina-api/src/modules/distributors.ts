@@ -108,7 +108,7 @@ export function distributorRoutes(db: SupabaseClient) {
       db
         .from("profiles")
         .select(
-          "id,full_name,email,distributors(id),profile_roles!inner(role_code)",
+          "id,full_name,email,distributors(id),profile_roles!profile_roles_profile_id_fkey!inner(role_code)",
         )
         .eq("status", "ACTIVE")
         .eq("profile_roles.role_code", "DISTRIBUTOR")

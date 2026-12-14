@@ -69,7 +69,9 @@ export function adminRoutes(db: SupabaseClient) {
     const p = pageOf(req);
     const { data, error, count } = await db
       .from("profiles")
-      .select("*,profile_roles(role_code)", { count: "exact" })
+      .select("*,profile_roles!profile_roles_profile_id_fkey(role_code)", {
+        count: "exact",
+      })
       .order("created_at", { ascending: false })
       .range(p.from, p.to);
     if (error) databaseError(error);
